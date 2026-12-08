@@ -1,0 +1,31 @@
+# HTTPS certifikat Caddy sam dobije i obnavlja (Let's Encrypt) za domenu iz IMORA_DOMENA.
+# Pristupni zapis je isključen (zadano u Caddyju): nema IP adresa u logovima (ADR-0006).
+{$IMORA_DOMENA} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# API pod /api, kao vite proxy u razvoju: web i CLI koriste istu adresu
+	handle_path /api/* {
+		reverse_proxy api:3000
+	}
+
+	# izdanje CLI-ja: samo postojeće datoteke (bez preusmjeravanja na index.html), da npm ne dobije HTML
+	handle /cli/* {
+		root * /srv
+		file_server
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

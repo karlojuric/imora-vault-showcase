@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796424935953,
+      "tag": "0000_prijava",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796425493987,
+      "tag": "0001_organizacije-i-sefovi",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796480444200,
+      "tag": "0002_dnevnik",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796491520723,
+      "tag": "0003_servisni-tokeni",
+      "breakpoints": true
+    }
+  ]
+}

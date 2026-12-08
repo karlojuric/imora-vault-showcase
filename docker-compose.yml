@@ -1,0 +1,29 @@
+# Lokalna infrastruktura za razvoj: PostgreSQL i RustFS (lokalna S3 zamjena za QStorage).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-imora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-imora-lokalno}
+      POSTGRES_DB: ${POSTGRES_DB:-imora}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres-podaci:/var/lib/postgresql/data
+
+  s3:
+    # RustFS: S3-kompatibilna pohrana (zamjena za MinIO, koji više nema javnu Docker sliku).
+    image: rustfs/rustfs:latest
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_LOKALNO_KORISNIK:-imora}
+      RUSTFS_SECRET_KEY: ${S3_LOKALNO_LOZINKA:-imora-lokalno}
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - s3-podaci:/data
+
+volumes:
+  postgres-podaci:
+  s3-podaci:

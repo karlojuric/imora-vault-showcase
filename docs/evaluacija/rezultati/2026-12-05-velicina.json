@@ -1,0 +1,55 @@
+{
+  "vrsta": "velicina",
+  "vrijeme": "2026-12-05T14:45:58.964Z",
+  "racunalo": {
+    "procesor": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+    "jezgri": 16,
+    "memorijaGiB": 28,
+    "sustav": "win32 10.0.26300 x64",
+    "node": "v22.20.0"
+  },
+  "redovi": [
+    {
+      "tajni": 0,
+      "json": 13,
+      "paket": 1065,
+      "ocekivano": 1065
+    },
+    {
+      "tajni": 1,
+      "json": 162,
+      "paket": 1065,
+      "ocekivano": 1065
+    },
+    {
+      "tajni": 5,
+      "json": 762,
+      "paket": 1065,
+      "ocekivano": 1065
+    },
+    {
+      "tajni": 10,
+      "json": 1512,
+      "paket": 2089,
+      "ocekivano": 2089
+    },
+    {
+      "tajni": 50,
+      "json": 7552,
+      "paket": 8233,
+      "ocekivano": 8233
+    },
+    {
+      "tajni": 200,
+      "json": 30302,
+      "paket": 30761,
+      "ocekivano": 30761
+    },
+    {
+      "tajni": 1000,
+      "json": 151902,
+      "paket": 152617,
+      "ocekivano": 152617
+    }
+  ]
+}

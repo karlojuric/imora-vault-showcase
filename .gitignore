@@ -1,0 +1,14 @@
+node_modules/
+dist/
+izdanje/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+# veza direktorija sa sefom (imora-vault setup): ID-evi vrijede samo za lokalnu bazu
+.imora.json
+
+# otvoreni backup baze (backup otvori): nikad u git
+*.sql
+*.sql.gz

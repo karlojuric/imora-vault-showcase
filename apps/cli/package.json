@@ -1,0 +1,41 @@
+{
+  "name": "@imora/cli",
+  "version": "0.4.3",
+  "private": true,
+  "type": "module",
+  "description": "Alat naredbenog retka imora-vault: prijava, setup, ls, get, set, unset, run.",
+  "bin": {
+    "imora-vault": "dist/imora-vault.js",
+    "imora": "dist/imora-vault.js"
+  },
+  "exports": {
+    "./cli": "./src/cli.ts",
+    "./mapa": "./src/mapa.ts",
+    "./sesija": "./src/sesija.ts"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "build": "node build.mjs",
+    "izdanje": "node izdanje.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "@imora/crypto": "workspace:*",
+    "@imora/klijent": "workspace:*",
+    "@imora/shared": "workspace:*",
+    "@napi-rs/keyring": "^2.1.2",
+    "commander": "^15.1.0",
+    "cross-spawn": "^8.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@imora/api": "workspace:*",
+    "@types/libsodium-wrappers-sumo": "^0.8.2",
+    "drizzle-orm": "^0.45.4",
+    "esbuild": "^0.28.2",
+    "libsodium-wrappers-sumo": "^0.8.4",
+    "tsx": "^4.23.15"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@imora/mjerenja",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mjerenja za evaluaciju (Faza 5): Argon2id u Nodeu i pregledniku, veličina šifrata, brzina pohrane.",
+  "scripts": {
+    "mjeri": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@imora/crypto": "workspace:*",
+    "@imora/storage": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2",
+    "tsx": "^4.23.15"
+  }
+}

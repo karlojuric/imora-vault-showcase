@@ -1,0 +1,44 @@
+# Imora na poslužitelju: baza, API i web (Caddy). Van se vide samo portovi 80 i 443.
+# Produkcijski sklop: Caddy (HTTPS), API, PostgreSQL. Tajne su u datoteci izvan direktorija koda.
+name: imora
+
+services:
+  baza:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: imora
+      POSTGRES_DB: imora
+      POSTGRES_PASSWORD_FILE: /run/secrets/lozinka_baze
+    secrets: [lozinka_baze]
+    volumes: [baza:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "imora"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: api }
+    restart: unless-stopped
+    env_file: [../../imora-tajne/imora.env] # izvan direktorija koda: ažuriranje ga ne briše
+    depends_on:
+      baza: { condition: service_healthy }
+
+  web:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: web }
+    restart: unless-stopped
+    environment:
+      IMORA_DOMENA: ${IMORA_DOMENA:?postavi IMORA_DOMENA}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    # cli-izdanja: arhiva svih objavljenih verzija CLI-ja (deploy/arhiva-cli.sh); samo za čitanje
+    volumes: [caddy:/data, caddy-postavke:/config, ../../cli-izdanja:/srv/cli:ro]
+    depends_on: [api]
+
+secrets:
+  lozinka_baze:
+    file: ../../imora-tajne/lozinka-baze
+
+volumes:
+  baza:
+  caddy:
+  caddy-postavke:

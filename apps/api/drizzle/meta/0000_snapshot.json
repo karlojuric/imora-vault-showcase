@@ -1,0 +1,162 @@
+{
+  "id": "bdaf4580-1468-429d-908f-01c8937352e1",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.dnevnik_pristupa": {
+      "name": "dnevnik_pristupa",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "organizacija_id": {
+          "name": "organizacija_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "korisnik_id": {
+          "name": "korisnik_id",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "radnja": {
+          "name": "radnja",
+          "type": "radnja",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sef_id": {
+          "name": "sef_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verzija": {
+          "name": "verzija",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vrijeme": {
+          "name": "vrijeme",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "dnevnik_pristupa_korisnik_id_korisnik_id_fk": {
+          "name": "dnevnik_pristupa_korisnik_id_korisnik_id_fk",
+          "tableFrom": "dnevnik_pristupa",
+          "tableTo": "korisnik",
+          "columnsFrom": ["korisnik_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.korisnik": {
+      "name": "korisnik",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bytea",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sol": {
+          "name": "sol",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_hash": {
+          "name": "auth_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "javni_kljuc": {
+          "name": "javni_kljuc",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zakljucani_privatni": {
+          "name": "zakljucani_privatni",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kreiran": {
+          "name": "kreiran",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "korisnik_email_unique": {
+          "name": "korisnik_email_unique",
+          "nullsNotDistinct": false,
+          "columns": ["email"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.radnja": {
+      "name": "radnja",
+      "schema": "public",
+      "values": [
+        "prijava",
+        "citanje_sefa",
+        "izmjena_sefa",
+        "dodavanje_clana",
+        "opoziv_clana",
+        "izrada_sefa",
+        "brisanje_sefa"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

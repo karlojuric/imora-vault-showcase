@@ -1,0 +1,19 @@
+{
+  "name": "@imora/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Test cijelog toka: dvije osobe u pregledniku, CLI, opoziv i dnevnik, uz provjeru da tajna nigdje nije čitljiva.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@imora/api": "workspace:*",
+    "@imora/cli": "workspace:*",
+    "@imora/klijent": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "playwright-core": "^1.65.2",
+    "vite": "^8.4.1"
+  }
+}

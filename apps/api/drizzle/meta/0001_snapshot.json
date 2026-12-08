@@ -1,0 +1,466 @@
+{
+  "id": "030714ec-5beb-45d0-8704-1d4cfd07a4b3",
+  "prevId": "bdaf4580-1468-429d-908f-01c8937352e1",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.clan_organizacije": {
+      "name": "clan_organizacije",
+      "schema": "",
+      "columns": {
+        "organizacija_id": {
+          "name": "organizacija_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "korisnik_id": {
+          "name": "korisnik_id",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uloga": {
+          "name": "uloga",
+          "type": "uloga_organizacije",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dodan": {
+          "name": "dodan",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "clan_organizacije_organizacija_id_organizacija_id_fk": {
+          "name": "clan_organizacije_organizacija_id_organizacija_id_fk",
+          "tableFrom": "clan_organizacije",
+          "tableTo": "organizacija",
+          "columnsFrom": ["organizacija_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "clan_organizacije_korisnik_id_korisnik_id_fk": {
+          "name": "clan_organizacije_korisnik_id_korisnik_id_fk",
+          "tableFrom": "clan_organizacije",
+          "tableTo": "korisnik",
+          "columnsFrom": ["korisnik_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "clan_organizacije_organizacija_id_korisnik_id_pk": {
+          "name": "clan_organizacije_organizacija_id_korisnik_id_pk",
+          "columns": ["organizacija_id", "korisnik_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.clanstvo_sefa": {
+      "name": "clanstvo_sefa",
+      "schema": "",
+      "columns": {
+        "sef_id": {
+          "name": "sef_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "korisnik_id": {
+          "name": "korisnik_id",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uloga": {
+          "name": "uloga",
+          "type": "uloga_sefa",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zakljucani_kljuc": {
+          "name": "zakljucani_kljuc",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generacija_kljuca": {
+          "name": "generacija_kljuca",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dodao": {
+          "name": "dodao",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "clanstvo_sefa_sef_id_sef_id_fk": {
+          "name": "clanstvo_sefa_sef_id_sef_id_fk",
+          "tableFrom": "clanstvo_sefa",
+          "tableTo": "sef",
+          "columnsFrom": ["sef_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "clanstvo_sefa_korisnik_id_korisnik_id_fk": {
+          "name": "clanstvo_sefa_korisnik_id_korisnik_id_fk",
+          "tableFrom": "clanstvo_sefa",
+          "tableTo": "korisnik",
+          "columnsFrom": ["korisnik_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "clanstvo_sefa_dodao_korisnik_id_fk": {
+          "name": "clanstvo_sefa_dodao_korisnik_id_fk",
+          "tableFrom": "clanstvo_sefa",
+          "tableTo": "korisnik",
+          "columnsFrom": ["dodao"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "clanstvo_sefa_sef_id_korisnik_id_pk": {
+          "name": "clanstvo_sefa_sef_id_korisnik_id_pk",
+          "columns": ["sef_id", "korisnik_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.dnevnik_pristupa": {
+      "name": "dnevnik_pristupa",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "organizacija_id": {
+          "name": "organizacija_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "korisnik_id": {
+          "name": "korisnik_id",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "radnja": {
+          "name": "radnja",
+          "type": "radnja",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sef_id": {
+          "name": "sef_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verzija": {
+          "name": "verzija",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vrijeme": {
+          "name": "vrijeme",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "dnevnik_pristupa_korisnik_id_korisnik_id_fk": {
+          "name": "dnevnik_pristupa_korisnik_id_korisnik_id_fk",
+          "tableFrom": "dnevnik_pristupa",
+          "tableTo": "korisnik",
+          "columnsFrom": ["korisnik_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.korisnik": {
+      "name": "korisnik",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bytea",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sol": {
+          "name": "sol",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_hash": {
+          "name": "auth_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "javni_kljuc": {
+          "name": "javni_kljuc",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zakljucani_privatni": {
+          "name": "zakljucani_privatni",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kreiran": {
+          "name": "kreiran",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "korisnik_email_unique": {
+          "name": "korisnik_email_unique",
+          "nullsNotDistinct": false,
+          "columns": ["email"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.organizacija": {
+      "name": "organizacija",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kreirana": {
+          "name": "kreirana",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.projekt": {
+      "name": "projekt",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organizacija_id": {
+          "name": "organizacija_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "projekt_organizacija_id_organizacija_id_fk": {
+          "name": "projekt_organizacija_id_organizacija_id_fk",
+          "tableFrom": "projekt",
+          "tableTo": "organizacija",
+          "columnsFrom": ["organizacija_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.sef": {
+      "name": "sef",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "projekt_id": {
+          "name": "projekt_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "naziv_sifrat": {
+          "name": "naziv_sifrat",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "verzija": {
+          "name": "verzija",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generacija_kljuca": {
+          "name": "generacija_kljuca",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "objekt": {
+          "name": "objekt",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "velicina": {
+          "name": "velicina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "izmijenjen": {
+          "name": "izmijenjen",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "sef_projekt_id_projekt_id_fk": {
+          "name": "sef_projekt_id_projekt_id_fk",
+          "tableFrom": "sef",
+          "tableTo": "projekt",
+          "columnsFrom": ["projekt_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.radnja": {
+      "name": "radnja",
+      "schema": "public",
+      "values": [
+        "prijava",
+        "citanje_sefa",
+        "izmjena_sefa",
+        "dodavanje_clana",
+        "opoziv_clana",
+        "izrada_sefa",
+        "brisanje_sefa"
+      ]
+    },
+    "public.uloga_organizacije": {
+      "name": "uloga_organizacije",
+      "schema": "public",
+      "values": ["vlasnik", "clan"]
+    },
+    "public.uloga_sefa": {
+      "name": "uloga_sefa",
+      "schema": "public",
+      "values": ["administrator", "pisanje", "citanje"]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

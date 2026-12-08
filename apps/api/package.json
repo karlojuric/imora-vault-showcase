@@ -1,0 +1,36 @@
+{
+  "name": "@imora/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Poslužitelj (Fastify): prijava, organizacije, sefovi, članstvo, dnevnik.",
+  "exports": {
+    ".": "./src/aplikacija.ts",
+    "./test": "./test/pomocnici.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file=lokalno.env src/posluzitelj.ts",
+    "start": "tsx --env-file-if-exists=../../.env src/posluzitelj.ts",
+    "migracija": "drizzle-kit generate",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json",
+    "backup": "tsx src/alati/backup-cli.ts"
+  },
+  "dependencies": {
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/rate-limit": "^11.3.0",
+    "@imora/crypto": "workspace:*",
+    "@imora/shared": "workspace:*",
+    "@imora/storage": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8",
+    "libsodium-wrappers-sumo": "^0.8.4",
+    "postgres": "^4.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/libsodium-wrappers-sumo": "^0.8.2",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "imora-vault",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "provjera": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "infra:gore": "docker compose up -d",
+    "infra:dolje": "docker compose down",
+    "build": "pnpm -r --if-present build",
+    "dev:api": "pnpm --filter @imora/api dev",
+    "dev:web": "pnpm --filter @imora/web dev"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

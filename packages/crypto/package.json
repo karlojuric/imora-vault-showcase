@@ -1,0 +1,20 @@
+{
+  "name": "@imora/crypto",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sva kriptografija Imora Vaulta (libsodium): izvođenje ključeva, šifriranje sefa, dijeljenje ključa sefa.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "libsodium-wrappers-sumo": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/libsodium-wrappers-sumo": "^0.8.2"
+  }
+}

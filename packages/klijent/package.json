@@ -1,0 +1,24 @@
+{
+  "name": "@imora/klijent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Klijentska logika Imore (web i CLI): prijava, sefovi, šifriranje prije slanja. Ključevi nikad ne napuštaju ovaj sloj.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@imora/crypto": "workspace:*",
+    "@imora/shared": "workspace:*",
+    "libsodium-wrappers-sumo": "^0.8.4"
+  },
+  "devDependencies": {
+    "@imora/api": "workspace:*",
+    "@types/libsodium-wrappers-sumo": "^0.8.2",
+    "drizzle-orm": "^0.45.4"
+  }
+}

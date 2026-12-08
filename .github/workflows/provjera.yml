@@ -1,0 +1,41 @@
+# Provjera svakog PR-a: lint, provjera tipova i testovi.
+name: provjera
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+jobs:
+  provjera:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: imora
+          POSTGRES_PASSWORD: imora-lokalno
+          POSTGRES_DB: imora
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U imora" --health-interval 2s --health-timeout 5s --health-retries 20
+      s3:
+        image: rustfs/rustfs:latest
+        env:
+          RUSTFS_ACCESS_KEY: imora
+          RUSTFS_SECRET_KEY: imora-lokalno
+        ports:
+          - 9000:9000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Čekaj lokalni S3
+        run: timeout 60 bash -c 'until curl -s -o /dev/null http://localhost:9000; do sleep 1; done'
+      - run: pnpm provjera
